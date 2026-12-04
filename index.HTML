@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Student Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app-container" hidden></div>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span>✦</span> StudyHub
+            </div>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+                <a href="#" class="active">⌂ Home</a>
+                <a href="#">▤ My Notes</a>
+                <a href="#">▦ Timetable</a>
+                <a href="#">✎ AI Assistant</a>
+                <a href="#">☑ Quiz</a>
+                <a href="#">◷ Progress</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Keep learning.</p>
+                <span>Your future starts today ✨</span>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <div class="topbar">
+                <div>
+                    <p class="small-text">FRIDAY, NOVEMBER 27</p>
+                    <h2>My Dashboard</h2>
+                </div>
+
+                <div class="profile">
+                    <span>👤</span>
+                    <div>
+                        <strong>Student</strong>
+                        <small>Welcome back!</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <section class="welcome">
+                <div>
+                    <p class="welcome-tag">YOUR PERSONAL STUDY SPACE</p>
+
+                    <h1>Hey, Student! 👋</h1>
+
+                    <p>
+                        Ready to learn something new today?
+                        Let's make today productive.
+                    </p>
+
+                    <button>Start Studying →</button>
+                </div>
+
+                <div class="welcome-icon">📚</div>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="stats">
+
+<div class="stat-card">
+    <span>🔥</span>
+    <div>
+        <h2 id="studyStreak">0 Days</h2>
+        <p>Study Streak</p>
+    </div>
+</div>
+
+                <div class="stat-card">
+                    <span>📖</span>
+                    <div>
+                        <h2>12</h2>
+                        <p>Notes Saved</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <span>✓</span>
+                    <div>
+                        <h2>8 / 12</h2>
+                        <p>Tasks Completed</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Quick Access -->
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Quick Access</h2>
+                    <p>Your study tools in one place</p>
+                </div>
+
+                <div class="tools">
+
+                    <div class="tool-card">
+                        <span>📚</span>
+                        <h3>My Notes</h3>
+                        <p>Save and organize your study notes.</p>
+                        <a href="#">Open Notes →</a>
+                    </div>
+
+                    <div class="tool-card">
+                        <span>🤖</span>
+                        <h3>AI Assistant</h3>
+                        <p>Understand difficult topics easily.</p>
+                        <a href="#">Ask AI →</a>
+                    </div>
+
+                    <div class="tool-card">
+                        <span>📅</span>
+                        <h3>Timetable</h3>
+                        <p>Organize your classes and study time.</p>
+                        <a href="#">View Schedule →</a>
+                    </div>
+
+                    <div class="tool-card">
+                        <span>🧠</span>
+                        <h3>Quiz Practice</h3>
+                        <p>Test your knowledge and learn.</p>
+                        <a href="#">Start Quiz →</a>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Bottom Section -->
+            <section class="bottom-grid">
+
+                <!-- Weekly Progress -->
+                <div class="panel">
+
+                    <h2>Weekly Progress</h2>
+                    <p>Your study activity this week</p>
+
+                    <div class="progress-info">
+                        <strong>70%</strong>
+                        <span>Weekly Goal</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+
+                    <div class="days">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+                    </div>
+
+                </div>
+
+                <!-- Today's Tasks -->
+                <div class="panel">
+
+                    <h2>Today's Tasks</h2>
+                    <p>Stay on track with your studies</p>
+
+                    <div class="task">
+                        <span>○</span>
+                        Mathematics revision
+                    </div>
+
+                    <div class="task">
+                        <span>○</span>
+                        Read Chemistry notes
+                    </div>
+
+                    <div class="task completed">
+                        <span>✓</span>
+                        Complete English homework
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                Made for students, with care ✦
+            </footer>
+
+        </main>
+
+    </div>
+
+<script src="script.js"></script>
+
+<!-- AI ASSISTANT PAGE TEMPLATE -->
+
+<template id="ai-page-template">
+
+    <div class="topbar">
+        <div>
+            <p class="small-text">YOUR PERSONAL STUDY PARTNER</p>
+            <h2>AI Study Assistant 🤖</h2>
+            <p class="topbar-sub">Attach your notes, ask a question, and get a clear explanation.</p>
+        </div>
+
+        <button type="button" id="ai-reset-button" class="ghost-btn">
+            ↺ New chat
+        </button>
+    </div>
+
+    <div class="ai-workspace">
+
+        <!-- LEFT: study material + explanation style -->
+
+        <aside class="ai-side">
+
+            <section class="ai-card">
+
+                <div class="ai-card-head">
+                    <h3>📚 Study material</h3>
+                    <span class="ai-count" id="ai-file-count">0 / 5</span>
+                </div>
+
+                <label class="ai-dropzone" id="ai-dropzone" for="ai-files">
+                    <span class="ai-drop-icon">⬆️</span>
+                    <strong>Drop a PDF here</strong>
+                    <span>or click to browse your files</span>
+                    <small>PDF only · 10 MB max per file · up to 5 files</small>
+                </label>
+
+                <input
+                    type="file"
+                    id="ai-files"
+                    accept=".pdf,application/pdf"
+                    multiple
+                    hidden
+                >
+
+                <div id="ai-file-list" class="ai-file-list"></div>
+
+                <p class="ai-hint">
+                    Photos of notes are not supported yet — export them as a PDF first.
+                </p>
+
+            </section>
+
+            <section class="ai-card">
+
+                <div class="ai-card-head">
+                    <h3>✍️ Explain it as</h3>
+                </div>
+
+                <div class="ai-styles" id="ai-style-group">
+
+                    <button type="button" class="ai-style is-active" data-style="simple">
+                        <strong>Simple</strong>
+                        <span>Plain words</span>
+                    </button>
+
+                    <button type="button" class="ai-style" data-style="beginner">
+                        <strong>Beginner</strong>
+                        <span>From scratch</span>
+                    </button>
+
+                    <button type="button" class="ai-style" data-style="step">
+                        <strong>Step by step</strong>
+                        <span>One idea at a time</span>
+                    </button>
+
+                    <button type="button" class="ai-style" data-style="detailed">
+                        <strong>Detailed</strong>
+                        <span>Deep explanation</span>
+                    </button>
+
+                    <button type="button" class="ai-style" data-style="exam">
+                        <strong>Exam answer</strong>
+                        <span>Ready to write</span>
+                    </button>
+
+                </div>
+
+                <select id="ai-style" hidden>
+                    <option value="simple">Simple Explanation</option>
+                    <option value="beginner">Beginner Friendly</option>
+                    <option value="step">Step-by-Step Explanation</option>
+                    <option value="detailed">Detailed Explanation</option>
+                    <option value="exam">Exam Preparation Answer</option>
+                </select>
+
+            </section>
+
+        </aside>
+
+        <!-- RIGHT: conversation -->
+
+        <section class="ai-chat">
+
+            <div class="ai-chat-scroll" id="ai-chat-scroll">
+
+                <div class="ai-empty" id="ai-empty">
+
+                    <div class="ai-empty-icon">✨</div>
+
+                    <h3>What should I explain today?</h3>
+
+                    <p>
+                        Attach a PDF on the left, or just type a question below.
+                        Summarise chapters, clear up doubts and build exam-ready
+                        answers from your own notes.
+                    </p>
+
+                    <div class="ai-suggestions" id="ai-suggestions">
+
+                        <button type="button" class="ai-suggestion"
+                            data-suggestion="Summarise the key points of my notes in 10 bullet points">
+                            Summarise my notes
+                        </button>
+
+                        <button type="button" class="ai-suggestion"
+                            data-suggestion="Explain this chapter in simple words with an everyday example">
+                            Explain simply
+                        </button>
+
+                        <button type="button" class="ai-suggestion"
+                            data-suggestion="Create 5 exam-style questions from this material, with answers">
+                            Practice questions
+                        </button>
+
+                        <button type="button" class="ai-suggestion"
+                            data-suggestion="What are the most important definitions I should memorise from this chapter?">
+                            Key definitions
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="ai-messages" id="ai-messages"></div>
+
+            </div>
+
+            <form class="ai-composer" id="ai-form">
+
+                <textarea
+                    id="ai-question"
+                    rows="1"
+                    placeholder="Ask about your notes… e.g. Explain photosynthesis step by step"
+                ></textarea>
+
+                <div class="ai-composer-bar">
+
+                    <span class="ai-meta">
+                        Ctrl + Enter to send · answers come from your uploaded PDF
+                    </span>
+
+                    <button type="submit" id="ai-explain-button">
+                        Explain ✨
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p class="ai-status" id="ai-status" role="status" aria-live="polite"></p>
+
+        </section>
+
+    </div>
+
+</template>
+
+</body>
+</html>
+
+

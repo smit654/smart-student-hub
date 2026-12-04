@@ -1,0 +1,11 @@
+
+node_modules/
+.env
+server.log
+
+# Local / generated files that must never be published
+*.log
+.freebuff/
+ai-assistant-final.png
+.DS_Store
+Thumbs.db
