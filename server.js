@@ -334,15 +334,21 @@ app.use((error, req, res, next) => {
 
 // Serve the study hub itself, so one command runs the page and the AI API.
 // Only these public files are exposed (.env and server.js stay private).
-const PUBLIC_FILES = ["index.HTML", "script.js", "style.css"];
+const HOME_PAGE = "index.html";
+const PUBLIC_FILES = [HOME_PAGE, "script.js", "style.css"];
 
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.HTML"));
+  res.sendFile(path.join(__dirname, HOME_PAGE));
 });
 
-// Linux hosting is case-sensitive: /index.html must not 404.
+// Plain-text the homepage, plus aliases people may have bookmarked.
 app.get(["/index.html", "/index.htm"], (req, res) => {
-  res.sendFile(path.join(__dirname, "index.HTML"));
+  res.sendFile(path.join(__dirname, HOME_PAGE));
+});
+
+// Older links used /index.HTML (capitalised); Linux would 404 on those.
+app.get("/index.HTML", (req, res) => {
+  res.redirect(301, "/");
 });
 
 PUBLIC_FILES.forEach((file) => {
